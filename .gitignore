@@ -1,0 +1,10 @@
+*.mp4
+logs/
+nao-usar/
+youtube/
+__pycache__/
+.trava
+movidos.txt
+*.bak*
+.trava-sync/
+.DS_Store
