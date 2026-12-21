@@ -29,4 +29,7 @@ for n in post:
 PY
 git add -A fila.tsv hashes.tsv fila/*.txt agenda-*.txt PAUSADO nuvem .github .gitignore 2>/dev/null
 git diff --cached --quiet || { git commit -qm "fila atualizada pelo Mac"; for i in 1 2 3; do git push -q && break; git pull -q --rebase; done; }
+# reforco: com o Mac ligado, cutuca a nuvem perto de cada horario (o GitHub as vezes atrasa o agendado). A nuvem decide se e hora.
+H=$(date +%H); M=$(date +%M)
+case $H in 08|11|14|17|20) [ $M -ge 5 ] && [ $M -le 59 ] && gh workflow run postar -R MatheusPanda26/casinha-postagem-auto >/dev/null 2>&1 && echo "cutuquei a nuvem";; esac
 echo "ok"
