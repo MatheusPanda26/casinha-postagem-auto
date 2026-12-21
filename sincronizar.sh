@@ -27,7 +27,7 @@ for n in post:
     print("drive",n,"MOVIDO" if "MOVIDO" in m else "falhou: "+m.strip()[-200:],flush=True)
     if "MOVIDO" in m: open("movidos.txt","a").write(n+"\n")
 PY
-git add -A fila.tsv hashes.tsv fila/*.txt agenda-*.txt PAUSADO nuvem .github .gitignore 2>/dev/null
+for f in fila.tsv hashes.tsv fila/*.txt(N) agenda-*.txt(N) PAUSADO nuvem .github .gitignore sincronizar.sh; do git add -A -- "$f" 2>/dev/null; done
 git diff --cached --quiet || { git commit -qm "fila atualizada pelo Mac"; for i in 1 2 3; do git push -q && break; git pull -q --rebase; done; }
 # reforco: com o Mac ligado, cutuca a nuvem perto de cada horario (o GitHub as vezes atrasa o agendado). A nuvem decide se e hora.
 H=$(date +%H); M=$(date +%M)
