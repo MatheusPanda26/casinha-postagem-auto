@@ -2,8 +2,8 @@ name: postar
 on:
   schedule:
     # 8h03, 11h03, 14h03, 17h03, 20h03 de Brasilia (UTC-3) + novas tentativas 30 e 60 min depois
-    - cron: '3,33 11,14,17,20,23 * * *'
-    - cron: '3 0,12,15,18,21 * * *'
+    - cron: '3,13,23,33,43,53 11,14,17,20,23 * * *'
+    - cron: '7,27,47 12,15,18,21,0 * * *'
   workflow_dispatch:
     inputs:
       ja:
