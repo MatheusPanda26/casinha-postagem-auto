@@ -1,0 +1,42 @@
+name: relogio
+# Relogio que fica rodando o dia todo e chama o "postar" no minuto certo
+# (o agendador do GitHub atrasa horas). Cada rodada dura ~5h40 e, antes de
+# acabar, liga a proxima. O cron abaixo so reacende o relogio se ele cair.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */2 * * *'
+permissions:
+  actions: write
+  contents: read
+jobs:
+  relogio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: ja tem relogio rodando?
+        id: dup
+        run: |
+          n=$(gh run list -w relogio.yml -s in_progress --json databaseId -q "[.[]|select(.databaseId!=${{ github.run_id }})]|length")
+          echo "outros=$n" >> $GITHUB_OUTPUT
+          echo "outros relogios rodando: $n"
+      - name: tic-tac
+        if: steps.dup.outputs.outros == '0'
+        run: |
+          fim=$(( $(date +%s) + 340*60 ))
+          while [ $(date +%s) -lt $fim ]; do
+            H=$(TZ=America/Sao_Paulo date +%H); M=$(TZ=America/Sao_Paulo date +%M)
+            case "$H" in 08|11|14|17|20)
+              case "$M" in 03|18|33|48)
+                echo "$(TZ=America/Sao_Paulo date '+%d/%m %H:%M') chamando o postar"
+                gh workflow run postar.yml || echo "falhou chamar, tento no proximo"
+                sleep 61;;
+              esac;;
+            esac
+            sleep 20
+          done
+          echo "passando o bastao"
+          gh workflow run relogio.yml
