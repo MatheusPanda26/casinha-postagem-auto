@@ -1,0 +1,12 @@
+name: teste-disparo
+on: workflow_dispatch
+permissions:
+  actions: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: gh workflow run postar.yml -f teste=true
