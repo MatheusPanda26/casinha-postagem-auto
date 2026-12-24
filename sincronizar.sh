@@ -12,7 +12,7 @@ git pull -q --rebase --autostash || { echo "pull falhou"; exit 1; }
 /usr/bin/env python3 - <<'PY'
 import hashlib,os,subprocess
 B=os.getcwd(); POSTADOS="1iRPGHepBXLXufZ0lvaJt4OnFe4ceO8oG"
-fila=[l.rstrip("\n").split("\t") for l in open("fila.tsv") if l.strip() and not l.startswith("#")]
+fila=[l.rstrip("\n").split("\t") for f in ("fila.tsv","fila-teste.tsv") if os.path.exists(f) for l in open(f) if l.strip() and not l.startswith("#")]
 ids={x[0]:x[2] for x in fila}
 hs={l.split("\t")[0]:l.split("\t")[1].strip() for l in open("hashes.tsv")} if os.path.exists("hashes.tsv") else {}
 for n in ids:
@@ -27,9 +27,9 @@ for n in post:
     print("drive",n,"MOVIDO" if "MOVIDO" in m else "falhou: "+m.strip()[-200:],flush=True)
     if "MOVIDO" in m: open("movidos.txt","a").write(n+"\n")
 PY
-for f in fila.tsv hashes.tsv fila/*.txt(N) agenda-*.txt(N) PAUSADO nuvem .github .gitignore sincronizar.sh; do git add -A -- "$f" 2>/dev/null; done
+for f in fila.tsv fila-teste.tsv hashes.tsv fila/*.txt(N) agenda-*.txt(N) PAUSADO nuvem .github .gitignore sincronizar.sh; do git add -A -- "$f" 2>/dev/null; done
 git diff --cached --quiet || { git commit -qm "fila atualizada pelo Mac"; for i in 1 2 3; do git push -q && break; git pull -q --rebase; done; }
 # reforco: com o Mac ligado, cutuca a nuvem perto de cada horario (o GitHub as vezes atrasa o agendado). A nuvem decide se e hora.
 H=$(date +%H); M=$(date +%M)
-case $H in 08|11|14|17|20) [ $M -ge 5 ] && [ $M -le 59 ] && gh workflow run postar -R MatheusPanda26/casinha-postagem-auto >/dev/null 2>&1 && echo "cutuquei a nuvem";; esac
+case $H in 08|11|14|17) [ $M -ge 5 ] && [ $M -le 59 ] && gh workflow run postar -R MatheusPanda26/casinha-postagem-auto >/dev/null 2>&1 && echo "cutuquei a nuvem";; esac
 echo "ok"

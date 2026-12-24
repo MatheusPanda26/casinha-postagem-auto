@@ -29,12 +29,15 @@ jobs:
           fim=$(( $(date +%s) + 340*60 ))
           while [ $(date +%s) -lt $fim ]; do
             H=$(TZ=America/Sao_Paulo date +%H); M=$(TZ=America/Sao_Paulo date +%M)
-            case "$H" in 08|11|14|17|20)
-              case "$M" in 03|18|33|48)
+            HM="$H:$M"
+            case "$HM" in 08:03|08:18|08:33|11:03|11:18|11:33|14:03|14:18|14:33|17:03|17:18|17:33)
                 echo "$(TZ=America/Sao_Paulo date '+%d/%m %H:%M') chamando o postar"
                 gh workflow run postar.yml || echo "falhou chamar, tento no proximo"
                 sleep 61;;
-              esac;;
+              09:33|09:48|10:03|12:33|12:48|13:03|15:33|15:48|16:03|18:33|18:48|19:03)
+                echo "$(TZ=America/Sao_Paulo date '+%d/%m %H:%M') chamando o reel de teste"
+                gh workflow run postar.yml -f tipo=teste || echo "falhou chamar, tento no proximo"
+                sleep 61;;
             esac
             sleep 20
           done

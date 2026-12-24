@@ -1,15 +1,18 @@
 name: postar
 on:
   schedule:
-    # 8h03, 11h03, 14h03, 17h03, 20h03 de Brasilia (UTC-3) + novas tentativas 30 e 60 min depois
-    - cron: '3,13,23,33,43,53 11,14,17,20,23 * * *'
-    - cron: '7,27,47 12,15,18,21,0 * * *'
+    # reserva do relogio: 8h, 11h, 14h, 17h de Brasilia (UTC-3) para os posts normais
+    - cron: '13,43 11,14,17,20 * * *'
   workflow_dispatch:
     inputs:
       ja:
         description: 'Postar agora, fora do horario'
         type: boolean
         default: false
+      tipo:
+        description: 'normal ou teste (reel de teste)'
+        type: string
+        default: 'normal'
       teste:
         description: 'So testar (confere tudo, nao posta)'
         type: boolean
@@ -25,7 +28,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: python3 nuvem/postar_nuvem.py ${{ inputs.ja && '--ja' || '' }}
+      - run: python3 nuvem/postar_nuvem.py ${{ inputs.ja && '--ja' || '' }} ${{ inputs.tipo == 'teste' && '--teste-reel' || '' }}
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           TESTE: ${{ inputs.teste && '1' || '' }}
