@@ -32,6 +32,7 @@ def req(url,data=None,t=60):
     except urllib.error.HTTPError as e: sys.exit(f"ERRO {e.code}: "+e.read().decode()[:900].replace(T,"***"))
 git("config","user.name","postador-casinha"); git("config","user.email","postador@users.noreply.github.com")
 if os.path.exists(f"{B}/PAUSADO"): sys.exit(print("Postagem pausada (arquivo PAUSADO)"))
+if TR and os.path.exists(f"{B}/TESTE-PAUSADO"): sys.exit(print("Reels de teste pausados (arquivo TESTE-PAUSADO): a conta ainda nao tem seguidores suficientes"))
 log=ler(LOG); fila=ler(f"{B}/fila-teste.tsv" if TR else f"{B}/fila.tsv")
 # 1) publicacao que ficou pela metade: pergunta ao Instagram
 ultimo={l[1]:l for l in log}
